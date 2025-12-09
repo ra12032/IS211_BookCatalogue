@@ -1,0 +1,47 @@
+ {% extends "base.html" %}
+{% block content %}
+<h2>My Book List</h2>
+
+<p><a class="button" href="{{ url_for('add_book') }}">+ Add a new book by ISBN</a></p>
+
+{% if books %}
+<table>
+    <thead>
+    <tr>
+        <th>Thumbnail</th>
+        <th>Title</th>
+        <th>Author(s)</th>
+        <th>ISBN</th>
+        <th>Pages</th>
+        <th>Rating</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for book in books %}
+        <tr>
+            <td>
+                {% if book.thumbnail %}
+                    <img src="{{ book.thumbnail }}" alt="Cover for {{ book.title }}">
+                {% else %}
+                    <span class="no-thumb">No image</span>
+                {% endif %}
+            </td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.isbn }}</td>
+            <td>{{ book.page_count or 'N/A' }}</td>
+            <td>{{ book.average_rating or 'N/A' }}</td>
+            <td>
+                <form method="post" action="{{ url_for('delete_book', book_id=book.id) }}">
+                    <button type="submit" class="danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>You have not saved any books yet. Try adding one!</p>
+{% endif %}
+{% endblock %}

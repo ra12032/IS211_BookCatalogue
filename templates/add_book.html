@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Book by ISBN</h2>
+
+<form method="post" class="simple-form">
+    <label>
+        ISBN:
+        <input type="text" name="isbn" placeholder="e.g. 9781449372620" required>
+    </label>
+    <button type="submit">Search &amp; Save</button>
+</form>
+
+<p class="hint">
+    The app will use the Google Books API to look up this ISBN,
+    then save the title, author, page count, rating, and thumbnail in your catalogue.
+</p>
+{% endblock %}
