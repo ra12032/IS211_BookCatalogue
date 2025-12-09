@@ -28,3 +28,11 @@ All data is stored in a local SQLite database (`books.db`).
 
    ```bash
    pip install -r requirements.txt
+
+   ## Default Login
+
+To access the application, use the default credentials:
+
+- **Username:** student  
+- **Password:** password
+
